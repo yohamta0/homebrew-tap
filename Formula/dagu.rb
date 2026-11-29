@@ -5,21 +5,21 @@
 class Dagu < Formula
   desc "A compact, portable, and language-agnostic workflow engine"
   homepage "https://github.com/dagucloud/dagu"
-  version "2.27.0"
+  version "2.28.0"
   license "GNU General Public License v3.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.27.0/dagu_2.27.0_darwin_amd64.tar.gz"
-      sha256 "c34102b3d6e9225560e771e0e94ca5a172e76ff270ec7a472bd9260af0bc7b52"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.28.0/dagu_2.28.0_darwin_amd64.tar.gz"
+      sha256 "d839c8a78dc9c79b15c21d9779b5ab12c35f88148584290d9f826a55014b8c39"
 
       define_method(:install) do
         bin.install "dagu"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.27.0/dagu_2.27.0_darwin_arm64.tar.gz"
-      sha256 "d919f5f6fd8d3ebfb5d5b85bd703b453f73edda96714dfbd3b5eb8fd1b55ecd2"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.28.0/dagu_2.28.0_darwin_arm64.tar.gz"
+      sha256 "7e4c925ea69f7af131856c596346e34cd35afb0cc1cbb990db6d03924a267c7c"
 
       define_method(:install) do
         bin.install "dagu"
@@ -29,22 +29,22 @@ class Dagu < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.27.0/dagu_2.27.0_linux_amd64.tar.gz"
-      sha256 "a9045768c9777d0b938585696e0491bc0ce46fbeb0419989b34fde63a0cc6f85"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.28.0/dagu_2.28.0_linux_amd64.tar.gz"
+      sha256 "02da6587c7ce2ca6719b5487cfe9ab5ae4ef7f32885b75051ba5aae51b8d31a1"
       define_method(:install) do
         bin.install "dagu"
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.27.0/dagu_2.27.0_linux_armv6.tar.gz"
-      sha256 "2197bcea94cff85c86720abe10d40a9cb5ec0437eaf64928a826a5d64d398d8f"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.28.0/dagu_2.28.0_linux_armv6.tar.gz"
+      sha256 "1fdcc884fb063c3b1bccc1bea9cfde43ff5aa0786fd65873a2cde73e424ed4f9"
       define_method(:install) do
         bin.install "dagu"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.27.0/dagu_2.27.0_linux_arm64.tar.gz"
-      sha256 "be66823266538330e440352658304c1261047a8e58b83a6b66c098a86629d2da"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.28.0/dagu_2.28.0_linux_arm64.tar.gz"
+      sha256 "6a2476dbb8a48a07cc9c32fb0cb42d1202c461083fa8e58f0b2f8c60696fb9f7"
       define_method(:install) do
         bin.install "dagu"
       end
