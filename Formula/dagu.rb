@@ -5,13 +5,13 @@
 class Dagu < Formula
   desc "A compact, portable, and language-agnostic workflow engine"
   homepage "https://github.com/dagucloud/dagu"
-  version "2.30.1"
+  version "2.31.0"
   license "GNU General Public License v3.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_darwin_amd64.tar.gz"
-      sha256 "a4102cb4c2545c260ea1b47e0a35fd0eafe674551d045b27d75cde3c4b6d7eb7"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.31.0/dagu_2.31.0_darwin_amd64.tar.gz"
+      sha256 "28c314fcfb531c13b3dd067602c60ce8d50765c4c26b338461a45c39b621ac32"
 
       define_method(:install) do
         bin.install "dagu"
@@ -19,8 +19,8 @@ class Dagu < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_darwin_arm64.tar.gz"
-      sha256 "77b40806d1ef1cfa8df2bf524d58637d2843d697d436879f465a4c214435d1aa"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.31.0/dagu_2.31.0_darwin_arm64.tar.gz"
+      sha256 "f7c59adfb93100feaa589ea7de4e451fa18de3a126a038feaf620cab6a09b719"
 
       define_method(:install) do
         bin.install "dagu"
@@ -31,24 +31,24 @@ class Dagu < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_linux_amd64.tar.gz"
-      sha256 "c50565efcde0bb29f322046315f4b8bb4fc36c6e1685f581e5fb9e307de8664e"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.31.0/dagu_2.31.0_linux_amd64.tar.gz"
+      sha256 "356630e61788710828b80eb6af37c7835fa53819a9260d7d3671bee72cd20b3c"
       define_method(:install) do
         bin.install "dagu"
         prefix.install "THIRD-PARTY-NOTICES.txt"
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_linux_armv6.tar.gz"
-      sha256 "7c8d7666d7a3237e29fae801a7f13c53b35e48fd90524207fa611c986babc69c"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.31.0/dagu_2.31.0_linux_armv6.tar.gz"
+      sha256 "c7f731829825492ffdde8ca2435010160771076855dec37ba11292ff8e0d8da7"
       define_method(:install) do
         bin.install "dagu"
         prefix.install "THIRD-PARTY-NOTICES.txt"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.30.1/dagu_2.30.1_linux_arm64.tar.gz"
-      sha256 "5d53bfab3fec0df4ac62ae75db32e79daed05b0a449e9f35f03d63e1338a9c96"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.31.0/dagu_2.31.0_linux_arm64.tar.gz"
+      sha256 "0fcb08d03f641b5c00b9a786e9e5a302d1a7a879302210cb759a7e5a487d24e7"
       define_method(:install) do
         bin.install "dagu"
         prefix.install "THIRD-PARTY-NOTICES.txt"
