@@ -5,25 +5,29 @@
 class Dagu < Formula
   desc "A compact, portable, and language-agnostic workflow engine"
   homepage "https://github.com/dagucloud/dagu"
-  version "2.31.1"
+  version "2.32.0"
   license "GNU General Public License v3.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.31.1/dagu_2.31.1_darwin_amd64.tar.gz"
-      sha256 "5f5ba8439ea23d80be1a8cf299a42a04de3f1d5b64199a800a5dd404dd0a7255"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.32.0/dagu_2.32.0_darwin_amd64.tar.gz"
+      sha256 "8aa96224c2f5d1df0e5c2137f689e7efb8e7420afdfdb74df7812a38a8fa44d5"
 
       define_method(:install) do
-        bin.install "dagu"
+        libexec.install "dagu"
+        libexec.install "dagu-sandbox" if File.directory?("dagu-sandbox")
+        bin.install_symlink libexec/"dagu"
         prefix.install "THIRD-PARTY-NOTICES.txt"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.31.1/dagu_2.31.1_darwin_arm64.tar.gz"
-      sha256 "862c95254f05a29a60460b17c5746b79477e7d8ee1cae07a05457945c579fa76"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.32.0/dagu_2.32.0_darwin_arm64.tar.gz"
+      sha256 "f91b425ffdf52dd1b21de59f4fffa32d5fd4153873d905150a2f13dddf25b589"
 
       define_method(:install) do
-        bin.install "dagu"
+        libexec.install "dagu"
+        libexec.install "dagu-sandbox" if File.directory?("dagu-sandbox")
+        bin.install_symlink libexec/"dagu"
         prefix.install "THIRD-PARTY-NOTICES.txt"
       end
     end
@@ -31,26 +35,32 @@ class Dagu < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.31.1/dagu_2.31.1_linux_amd64.tar.gz"
-      sha256 "883c77a59b7bf050787b440e1d42ad928cd9dc180b8e64b546c5d8fe33854cfc"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.32.0/dagu_2.32.0_linux_amd64.tar.gz"
+      sha256 "df73f03011854fb659009fc259f941168a75a7d9d165a9ae98c2af26c2b032b2"
       define_method(:install) do
-        bin.install "dagu"
+        libexec.install "dagu"
+        libexec.install "dagu-sandbox" if File.directory?("dagu-sandbox")
+        bin.install_symlink libexec/"dagu"
         prefix.install "THIRD-PARTY-NOTICES.txt"
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.31.1/dagu_2.31.1_linux_armv6.tar.gz"
-      sha256 "e9eacd7cc20bfe9489cb478f0206af5a12512761c70aec0e0369446b508f6716"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.32.0/dagu_2.32.0_linux_armv6.tar.gz"
+      sha256 "6a56f9bab98afcab66f48981f711527fd995c731fe4a5f682200464384a22fe8"
       define_method(:install) do
-        bin.install "dagu"
+        libexec.install "dagu"
+        libexec.install "dagu-sandbox" if File.directory?("dagu-sandbox")
+        bin.install_symlink libexec/"dagu"
         prefix.install "THIRD-PARTY-NOTICES.txt"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dagucloud/dagu/releases/download/v2.31.1/dagu_2.31.1_linux_arm64.tar.gz"
-      sha256 "27264951508cfbcddcaef39529c6c0209ad9aa3c303499f12139b6f91f15b563"
+      url "https://github.com/dagucloud/dagu/releases/download/v2.32.0/dagu_2.32.0_linux_arm64.tar.gz"
+      sha256 "bacfd9255528fd0acd08bca51dd29c1bcdcf37b854f517ca901f24d4ef93205f"
       define_method(:install) do
-        bin.install "dagu"
+        libexec.install "dagu"
+        libexec.install "dagu-sandbox" if File.directory?("dagu-sandbox")
+        bin.install_symlink libexec/"dagu"
         prefix.install "THIRD-PARTY-NOTICES.txt"
       end
     end
@@ -66,7 +76,7 @@ class Dagu < Formula
   end
 
   def caveats
-    <<~EOS
+    <<~'EOS'
       Start Dagu as a background service:
         brew services start dagu
       Or run it in a terminal:
